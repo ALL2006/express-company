@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir /b)",
+      "Bash(dir:*)",
+      "Bash(tree:*)",
+      "Bash(D:apache-tomcat-9.0.109binstartup.bat)",
+      "Bash(timeout:*)",
+      "Bash(cmd.exe /c \"D:\\\\apache-tomcat-9.0.109\\\\bin\\\\startup.bat\")",
+      "Bash(cmd.exe:*)",
+      "Bash(powershell:*)",
+      "Bash(mysql:*)",
+      "mcp__zai-mcp-server__analyze_image",
+      "Bash(cmd:*)",
+      "Bash(xcopy:*)",
+      "Bash(robocopy:*)"
+    ]
+  }
+}
