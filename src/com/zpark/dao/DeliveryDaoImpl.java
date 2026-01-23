@@ -9,6 +9,7 @@ import org.apache.commons.dbutils.handlers.BeanListHandler;
 import java.sql.SQLException;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 public class DeliveryDaoImpl implements DeliveryDao{
 
@@ -59,5 +60,59 @@ public class DeliveryDaoImpl implements DeliveryDao{
     public Delivery findDeliveryById(Integer id) throws SQLException {
         String sql = "SELECT id,delivery_name deliveryName,user_id userId,company_id companyId,phone,address,send_time sendTime,state FROM sys_delivery WHERE id=?";
         return qr.query(sql, new BeanHandler<>(Delivery.class), id);
+    }
+
+    // 兼容旧版 Controller 的 Map 参数方法实现
+    @Override
+    public void addDelivery(Integer uid, Map<String, String[]> map) throws SQLException {
+        Delivery delivery = new Delivery();
+        delivery.setUserId(uid);
+        if (map.get("deliveryName") != null) {
+            delivery.setDeliveryName(map.get("deliveryName")[0]);
+        }
+        if (map.get("companyId") != null) {
+            delivery.setCompanyId(Integer.valueOf(map.get("companyId")[0]));
+        }
+        if (map.get("phone") != null) {
+            delivery.setPhone(map.get("phone")[0]);
+        }
+        if (map.get("address") != null) {
+            delivery.setAddress(map.get("address")[0]);
+        }
+        if (map.get("sendTime") != null) {
+            delivery.setSendTime(map.get("sendTime")[0]);
+        }
+        if (map.get("state") != null) {
+            delivery.setState(Integer.valueOf(map.get("state")[0]));
+        }
+        addDelivery(delivery);
+    }
+
+    @Override
+    public void updateDeliveryById(Integer uid, Map<String, String[]> map) throws SQLException {
+        Delivery delivery = new Delivery();
+        if (map.get("id") != null) {
+            delivery.setId(Integer.valueOf(map.get("id")[0]));
+        }
+        delivery.setUserId(uid);
+        if (map.get("deliveryName") != null) {
+            delivery.setDeliveryName(map.get("deliveryName")[0]);
+        }
+        if (map.get("companyId") != null) {
+            delivery.setCompanyId(Integer.valueOf(map.get("companyId")[0]));
+        }
+        if (map.get("phone") != null) {
+            delivery.setPhone(map.get("phone")[0]);
+        }
+        if (map.get("address") != null) {
+            delivery.setAddress(map.get("address")[0]);
+        }
+        if (map.get("sendTime") != null) {
+            delivery.setSendTime(map.get("sendTime")[0]);
+        }
+        if (map.get("state") != null) {
+            delivery.setState(Integer.valueOf(map.get("state")[0]));
+        }
+        updateDelivery(delivery);
     }
 }

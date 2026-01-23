@@ -2,6 +2,7 @@ package com.zpark.dao;
 
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Map;
 
 import com.zpark.pojo.Delivery;
 
@@ -11,4 +12,8 @@ public interface DeliveryDao {
     Integer deleteDelivery(Integer id) throws SQLException;
     Delivery findDeliveryById(Integer id) throws SQLException;
     Integer updateDelivery(Delivery delivery) throws SQLException;
+
+    // 兼容旧版 Controller 的 Map 参数方法
+    void addDelivery(Integer uid, Map<String, String[]> map) throws SQLException;
+    void updateDeliveryById(Integer uid, Map<String, String[]> map) throws SQLException;
 }
