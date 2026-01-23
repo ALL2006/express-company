@@ -20,4 +20,16 @@ public class UserDaoImpl implements UserDao{
                 password);
         return sysUser;
     }
+
+    @Override
+    public SysUser findUserById(Integer uid) throws SQLException {
+        String sql = "SELECT * from sys_user WHERE id=?";
+        return qr.query(sql, new BeanHandler<>(SysUser.class), uid);
+    }
+
+    @Override
+    public void changePassword(Integer uid, String newpassword) throws SQLException {
+        String sql = "UPDATE sys_user SET password=? WHERE id=?";
+        qr.update(sql, newpassword, uid);
+    }
 }

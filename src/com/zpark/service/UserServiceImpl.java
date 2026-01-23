@@ -21,4 +21,21 @@ public class UserServiceImpl implements UserService{
         SysUser sysUser = userDao.login(username, newPassowrd);
         return sysUser;
     }
+
+    @Override
+    public boolean changePassword(Integer uid, String password, String oldpassword, String newpassword) throws SQLException {
+        SysUser sysUser = userDao.findUserById(uid);
+        if (sysUser == null) {
+            return false;
+        }
+        // 验证旧密码是否正确
+        String oldPasswordMd5 = MD5Utils.encrypt(oldpassword);
+        if (!oldPasswordMd5.equals(sysUser.getPassword())) {
+            return false;
+        }
+        // 更新新密码
+        String newPasswordMd5 = MD5Utils.encrypt(newpassword);
+        userDao.changePassword(uid, newPasswordMd5);
+        return true;
+    }
 }
