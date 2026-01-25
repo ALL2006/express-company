@@ -22,7 +22,7 @@
             style="height:auto!important;height:550px;min-height:550px;">
       <h3><a href="/delivery/index.jsp" class="actionBtn">返回首页</a>编辑快递</h3>
 
-      <form action="/delivery/delivery/update" method="post">
+      <form action="/delivery/update" method="post">
         <!-- 修改的参照id-->
         <input type="hidden" name="id" value="${map.delivery.id}"/>
         <table width="100%" border="0" cellpadding="8" cellspacing="0"

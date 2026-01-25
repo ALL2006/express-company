@@ -10,7 +10,7 @@
         <ul>
             <li><a href="/delivery/user/toPasswordPage"><i
                     class="system"></i><em>修改密码</em></a></li>
-            <li><a href="/delivery/delivery/list"><i
+            <li><a href="/delivery/list"><i
                     class="nav"></i><em>快递管理</em></a></li>
 
         </ul>

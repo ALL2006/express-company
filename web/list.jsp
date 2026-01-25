@@ -19,7 +19,7 @@
         <div id="urHere">快递管理系统<b>></b><strong>快递列表</strong> </div>
         <div class="mainBox"
              style="height:auto!important;height:550px;min-height:550px;">
-            <h3><a href="/delivery/delivery/toadd"
+            <h3><a href="/delivery/toadd"
                    class="actionBtn add">添加快递</a>快递列表</h3>
             <!--
             本阶段不实现!!
@@ -73,7 +73,7 @@
                                     ${delivery.state==0? '未签收':'签收'}
                             </td>
                             <td align="center">
-                                <a href="/delivery/delivery/huixian?id=${delivery.id}">编辑</a> | <a href="/delivery/delivery/delete?id=${delivery.id}">删除</a>
+                                <a href="/delivery/huixian?id=${delivery.id}">编辑</a> | <a href="/delivery/delete?id=${delivery.id}">删除</a>
                             </td>
                         </tr>
                     </c:forEach>
